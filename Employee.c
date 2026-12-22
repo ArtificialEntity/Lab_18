@@ -1,4 +1,4 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <locale.h>
 #include <stdlib.h>
@@ -42,7 +42,7 @@ int main()
         return 1;
     }
 
-	Employee* staff = (Employee*)malloc(size_choice * sizeof(Employee*));
+	Employee* staff = (Employee*)malloc(size_choice * sizeof(Employee));
 
     input_employee(staff, size_choice);
 
@@ -52,10 +52,12 @@ int main()
 
     for (int i = 0; i < size_choice; i++)
     {
-        printf("-15s %-12s %-15s %-15s %-10.2f %02d.%02d.%d\n",staff[i].surname,staff[i].name,staff[i].lastname,staff[i].status,staff[i].allowance,staff[i].birthdate.day,staff[i].birthdate.month,staff[i].birthdate.year);
+        printf("%-15s %-12s %-15s %-15s %-10.2f %02d.%02d.%d\n",staff[i].surname,staff[i].name,staff[i].lastname,staff[i].status,staff[i].allowance,staff[i].birthdate.day,staff[i].birthdate.month,staff[i].birthdate.year);
     }
 
     birthday_search(staff, size_choice);
+
+    free(staff);
 
     return 0;
 }
